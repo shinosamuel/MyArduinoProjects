@@ -1,0 +1,109 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "UNOQ: Build",
+      "type": "shell",
+      "command": "cmake -S . -B build && cmake --build build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "UNOQ: Clean and Build",
+      "type": "shell",
+      "command": "rm -rf build && cmake -S . -B build && cmake --build build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "UNOQ: MCU Compile",
+      "type": "shell",
+      "command": "arduino-cli",
+      "args": [
+        "compile",
+        "--fqbn",
+        "arduino:zephyr:unoq",
+        "${workspaceFolder}/mcu/ledrpccalls/sketch"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "UNOQ: MCU Upload",
+      "type": "shell",
+      "command": "arduino-cli",
+      "args": [
+        "upload",
+        "-p",
+        "/dev/ttyACM0",
+        "--fqbn",
+        "arduino:zephyr:unoq",
+        "${workspaceFolder}/mcu/ledrpccalls/sketch"
+      ],
+      "group": "none",
+      "problemMatcher": []
+    },
+    {
+      "label": "UNOQ: Run App",
+      "type": "shell",
+      "command": "./build/MainApp",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "type": "cmake",
+      "label": "CMake: build",
+      "command": "build",
+      "targets": [
+        "all"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "CMake template build task"
+    },
+    {
+      "type": "cppbuild",
+      "label": "C/C++: aarch64-linux-gnu-g++ build active file",
+      "command": "/usr/bin/aarch64-linux-gnu-g++",
+      "args": [
+        "-fdiagnostics-color=always",
+        "-g",
+        "${file}",
+        "-o",
+        "${fileDirname}/${fileBasenameNoExtension}"
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": "build",
+      "detail": "compiler: /usr/bin/aarch64-linux-gnu-g++"
+    }
+  ]
+}
